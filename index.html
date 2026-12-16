@@ -279,12 +279,12 @@
   .swim .sw-front i { font-style: normal; color: transparent; }
   .swim .sw-front b { font-weight: inherit; }
   .swim .sw-lane { position: absolute; z-index: 1; left: 0; right: 0; top: 50%; height: 0; pointer-events: none; }
-  .swim .sw-fish { position: absolute; top: 0; left: 100%; width: clamp(200px, 44vw, 520px); height: auto; translate: 0 -50%; animation: sw-swim 12s linear infinite; }
-  .swim .sw-fish img { display: block; width: 100%; height: auto; transform-origin: 18% 50%; animation: sw-wag .7s ease-in-out infinite alternate; }
+  .swim .sw-fish { position: absolute; top: 0; left: 100%; width: clamp(200px, 44vw, 520px); height: auto; translate: 0 -50%; animation: sw-swim 16s linear infinite; }
+  .swim .sw-fish img, .swim .sw-fish canvas { display: block; width: 100%; height: auto; }
+  .swim .sw-fish canvas { margin: -15.4% 0; }
   @keyframes sw-swim { from { left: 100%; } to { left: -60%; } }
-  @keyframes sw-wag { from { transform: translateY(-3%) rotate(-1.2deg) skewY(.6deg); } to { transform: translateY(3%) rotate(1.2deg) skewY(-.6deg); } }
   .sw-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  @media (prefers-reduced-motion: reduce) { .swim .sw-fish { animation: none; left: 30%; } .swim .sw-fish img { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .swim .sw-fish { animation: none; left: 30%; } }
 
   /* thesis: the confocal brain dissolves into points and regroups as classified cells, driven by scroll */
   .dz { position: relative; height: 320vh; margin: 64px 0 24px; }
@@ -675,32 +675,32 @@
 
   /* museum labels for the Hobbies wall: [title, place, medium] per language, d = date (only where known) */
   const WL = {
-    'travel-morocco': { en: ['Courtyard with fountain', 'Morocco', 'Photograph · solo travel'], pt: ['Pátio com fonte', 'Marrocos', 'Fotografia · viagem a solo'] },
-    'istanbul': { en: ['Under the dome', 'Hagia Sophia, Istanbul', 'Photograph · solo travel'], pt: ['Debaixo da cúpula', 'Santa Sofia, Istambul', 'Fotografia · viagem a solo'] },
-    'travel-lagoon': { en: ['Lagoon with flamingos', '', 'Photograph · solo travel'], pt: ['Lagoa com flamingos', '', 'Fotografia · viagem a solo'] },
-    'cappadocia': { en: ['Rooftops at dawn', 'Cappadocia, Türkiye', 'Photograph · solo travel'], pt: ['Telhados ao amanhecer', 'Capadócia, Turquia', 'Fotografia · viagem a solo'] },
-    'salt-flat': { en: ['Perspective study', 'Salar de Uyuni, Bolivia', 'Photograph · forced perspective'], pt: ['Estudo de perspetiva', 'Salar de Uyuni, Bolívia', 'Fotografia · perspetiva forçada'] },
-    'travel-machu-group': { en: ['Group portrait', 'Machu Picchu, Peru', 'Photograph · travel'], pt: ['Retrato de grupo', 'Machu Picchu, Peru', 'Fotografia · viagem'] },
-    'desert': { en: ['Stone tree', 'Bolivian altiplano', 'Photograph · solo travel'], pt: ['Árvore de pedra', 'Altiplano boliviano', 'Fotografia · viagem a solo'] },
-    'travel-valley': { en: ['Canyon in the mist', '', 'Photograph · solo travel'], pt: ['Desfiladeiro no nevoeiro', '', 'Fotografia · viagem a solo'] },
-    'tulips': { en: ['Tulip season', 'The Netherlands', 'Photograph · bicycle'], pt: ['Época das túlipas', 'Países Baixos', 'Fotografia · bicicleta'] },
-    'travel-smile': { en: ['Smile', '', 'Photograph · solo travel'], pt: ['Sorriso', '', 'Fotografia · viagem a solo'] },
-    'ski': { en: ['First run', 'In the mountains', 'Photograph · snow'], pt: ['Primeira descida', 'Na montanha', 'Fotografia · neve'] },
-    'stage-kick': { en: ['Grand battement', 'On stage', 'Dance · jazz, sequins, red gloves'], pt: ['Grand battement', 'Em palco', 'Dança · jazz, lantejoulas, luvas vermelhas'], d: '2009 – 2019' },
-    'barre': { en: ['At the barre', 'Ballet studio', 'Dance · classical ballet'], pt: ['Na barra', 'Estúdio de ballet', 'Dança · ballet clássico'], d: '2009 – 2019' },
-    'stage-arch': { en: ['In unison', 'On stage', 'Dance · contemporary, company'], pt: ['Em uníssono', 'Em palco', 'Dança · contemporâneo, companhia'], d: '2009 – 2019' },
-    'studio': { en: ['Live on television', 'TV studio', 'Dance · company'], pt: ['Em direto na televisão', 'Estúdio de televisão', 'Dança · companhia'], d: '2009 – 2019' },
-    'portrait': { en: ['Before the curtain', 'Backstage', 'Portrait · stage make-up'], pt: ['Antes do pano subir', 'Bastidores', 'Retrato · maquilhagem de palco'], d: '2009 – 2019' },
-    'stage-red': { en: ['Company in red', 'On stage', 'Dance · company'], pt: ['Companhia a vermelho', 'Em palco', 'Dança · companhia'], d: '2009 – 2019' },
-    'festival': { en: ['Festival Norte', 'Competition stage', 'Dance · trio'], pt: ['Festival Norte', 'Palco de competição', 'Dança · trio'], d: '2009 – 2019' },
+    'travel-morocco': { en: ['Courtyard with fountain', 'Morocco', ''], pt: ['Pátio com fonte', 'Marrocos', ''] },
+    'istanbul': { en: ['Under the dome', 'Hagia Sophia, Istanbul', ''], pt: ['Debaixo da cúpula', 'Santa Sofia, Istambul', ''] },
+    'travel-lagoon': { en: ['Lagoon with flamingos', '', ''], pt: ['Lagoa com flamingos', '', ''] },
+    'cappadocia': { en: ['Rooftops at dawn', 'Cappadocia, Türkiye', ''], pt: ['Telhados ao amanhecer', 'Capadócia, Turquia', ''] },
+    'salt-flat': { en: ['Perspective study', 'Salar de Uyuni, Bolivia', 'Forced perspective'], pt: ['Estudo de perspetiva', 'Salar de Uyuni, Bolívia', 'Perspetiva forçada'] },
+    'travel-machu-group': { en: ['Group portrait', 'Machu Picchu, Peru', ''], pt: ['Retrato de grupo', 'Machu Picchu, Peru', ''] },
+    'desert': { en: ['Stone tree', 'Bolivian altiplano', ''], pt: ['Árvore de pedra', 'Altiplano boliviano', ''] },
+    'travel-valley': { en: ['Canyon in the mist', '', ''], pt: ['Desfiladeiro no nevoeiro', '', ''] },
+    'tulips': { en: ['Tulip season', 'The Netherlands', 'By bicycle'], pt: ['Época das túlipas', 'Países Baixos', 'De bicicleta'] },
+    'travel-smile': { en: ['Smile', '', ''], pt: ['Sorriso', '', ''] },
+    'ski': { en: ['First run', 'In the mountains', 'Snow'], pt: ['Primeira descida', 'Na montanha', 'Neve'] },
+    'stage-kick': { en: ['Grand battement', 'On stage', 'Dance · jazz, sequins, red gloves'], pt: ['Grand battement', 'Em palco', 'Dança · jazz, lantejoulas, luvas vermelhas'] },
+    'barre': { en: ['At the barre', 'Royal School', 'Dance · classical ballet'], pt: ['Na barra', 'Royal School', 'Dança · ballet clássico'] },
+    'stage-arch': { en: ['In unison', 'On stage', 'Dance · contemporary, company'], pt: ['Em uníssono', 'Em palco', 'Dança · contemporâneo, companhia'] },
+    'studio': { en: ['Live on television', 'TV studio', 'Dance · company'], pt: ['Em direto na televisão', 'Estúdio de televisão', 'Dança · companhia'] },
+    'portrait': { en: ['Before the curtain', 'Backstage', 'Portrait · stage make-up'], pt: ['Antes do pano subir', 'Bastidores', 'Retrato · maquilhagem de palco'] },
+    'stage-red': { en: ['Company in red', 'Romania', 'Dance · company'], pt: ['Companhia a vermelho', 'Roménia', 'Dança · companhia'] },
+    'festival': { en: ['Festival Norte', 'Competition stage', 'Dance · trio'], pt: ['Festival Norte', 'Palco de competição', 'Dança · trio'] },
     'rowing-podium': { en: ['National champion', 'Indoor rowing (ergometer)', 'Sport · Ginásio Clube Figueirense'], pt: ['Campeã nacional', 'Remo indoor (ergómetro)', 'Desporto · Ginásio Clube Figueirense'], d: '2017' },
-    'rowing-team': { en: ['The crew', 'On the pier', 'Sport · rowing team'], pt: ['A tripulação', 'No pontão', 'Desporto · equipa de remo'], d: '2017 – 2019' },
+    'rowing-team': { en: ['The crew', 'On the pier', 'Sport · rowing team'], pt: ['A tripulação', 'No pontão', 'Desporto · equipa de remo'] },
     'rowing-medals': { en: ['Medal ceremony', 'Indoor rowing', 'Sport · club flags'], pt: ['Entrega de medalhas', 'Remo indoor', 'Desporto · bandeiras dos clubes'], d: '2017' },
-    'rowing-scull': { en: ['Single scull', 'On the reservoir', 'Sport · rowing'], pt: ['Skiff', 'Na albufeira', 'Desporto · remo'], d: '2017 – 2019' },
+    'rowing-scull': { en: ['Single scull', 'On the reservoir', 'Sport · rowing'], pt: ['Skiff', 'Na albufeira', 'Desporto · remo'] },
   };
   const wlabel = (k, big) => {
     const w = WL[k] || { en: ['', '', ''], pt: ['', '', ''] }, [ti, pl, me] = PT ? w.pt : w.en;
-    return `<figcaption class="wl">${big && w.d ? `<span class="yr">${w.d}</span>` : ''}<b>${ti}</b>${pl ? `<span>${pl}</span>` : ''}${!big && w.d ? `<span>${w.d}</span>` : ''}<small>${me}</small></figcaption>`;
+    return `<figcaption class="wl">${big && w.d ? `<span class="yr">${w.d}</span>` : ''}<b>${ti}</b>${pl ? `<span>${pl}</span>` : ''}${!big && w.d ? `<span>${w.d}</span>` : ''}${me ? `<small>${me}</small>` : ''}</figcaption>`;
   };
   const gal = (keys, cls) => `<div class="gal${cls ? ' ' + cls : ''}">${keys.map(k => `<figure class="frm"><button type="button" class="frm-art" data-k="${k}" aria-label="${t('Enlarge', 'Ampliar')}: ${((PT ? WL[k]?.pt : WL[k]?.en) || [''])[0]}">${pic(k)}</button>${wlabel(k)}</figure>`).join('')}</div>`;
   /* thesis: scroll story where the confocal brain dissolves into points and regroups as classified cells */
@@ -976,6 +976,34 @@
         h.innerHTML = `<span class="sw-sr">${word}</span><span class="sw-back" aria-hidden="true">${word}</span>`
           + `<span class="sw-lane" aria-hidden="true"><span class="sw-fish"><img src="img/larva-swim.webp" alt="" width="820" height="211" decoding="async"></span></span>`
           + `<span class="sw-front" aria-hidden="true">${[...word].map((c, i) => FRONT.includes(i) ? `<b>${c}</b>` : `<i>${c}</i>`).join('')}</span>`;
+
+        // the larva's body bends in a travelling wave (head steady, tail swinging), it drifts on a gentle S-path and its eye looks around
+        const fishBox = h.querySelector('.sw-fish'), fimg = fishBox.querySelector('img');
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          const fc = document.createElement('canvas'), fx = fc.getContext('2d'), FW = 820, FH = 211, PAD = Math.round(FH * 0.6);
+          fc.width = FW; fc.height = FH + PAD * 2;
+          const go = () => {
+            fimg.replaceWith(fc);
+            const tick = now => {
+              if (!fc.isConnected) return;
+              const t = now / 1000, ph = t * 7.5, drift = Math.sin(t * 0.9) * PAD * 0.45, tilt = Math.cos(t * 0.9) * 0.05;
+              fx.clearRect(0, 0, fc.width, fc.height);
+              fx.save(); fx.translate(FW * 0.15, PAD + FH / 2 + drift); fx.rotate(tilt); fx.translate(-FW * 0.15, -FH / 2);
+              for (let x = 0; x < FW; x += 4) {
+                const u = Math.max(0, (x - FW * 0.2) / (FW * 0.8)), amp = FH * 0.22 * Math.pow(u, 1.7);
+                fx.drawImage(fimg, x, 0, 4, FH, x, amp * Math.sin(ph - u * 4.2) + FH * 0.012 * Math.sin(ph), 4.6, FH);
+              }
+              // eye: a dark pupil that glances around inside the eye, with a small highlight
+              const ex = 77 + Math.sin(t * 1.3) * 5 + Math.sin(t * 3.1) * 2, ey = 57 + FH * 0.012 * Math.sin(ph) + Math.cos(t * 1.7) * 4;
+              fx.fillStyle = 'rgba(6,8,8,.92)'; fx.beginPath(); fx.ellipse(ex, ey, 17, 19, 0, 0, Math.PI * 2); fx.fill();
+              fx.fillStyle = 'rgba(255,255,255,.55)'; fx.beginPath(); fx.arc(ex - 6, ey - 7, 3.2, 0, Math.PI * 2); fx.fill();
+              fx.restore();
+              requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+          };
+          fimg.complete && fimg.naturalWidth ? go() : fimg.addEventListener('load', go, { once: true });
+        }
 
         // 2) dissolve: brain image -> points -> classified cells, driven by how far the panel has scrolled through #dz
         const sec = document.getElementById('dz'); if (!sec) return;
