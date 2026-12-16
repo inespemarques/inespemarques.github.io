@@ -18,6 +18,7 @@
     --red: #e2261f;
     --green: #4fe3a0;
     --signal: #4fe3a0; --heat: #ff8a4a; --line: #263029;
+    --wall: #f2eee6; --oak: #d4b08c; --wall-ink: #2a251e;
     --display: 'Bricolage Grotesque', 'IBM Plex Sans', system-ui, sans-serif;
     --body: 'IBM Plex Sans', -apple-system, system-ui, sans-serif;
     --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
@@ -270,12 +271,80 @@
   .cwrap { --signal: color-mix(in srgb, var(--violet) 70%, white); --heat: var(--pink); }
   .cwrap .send { color: #1a0a22; }
 
+
+  /* thesis title: a larva swims through the letters (behind some, in front of others) */
+  .panel h2.swim { position: relative; }
+  .swim .sw-back, .swim .sw-front { display: block; }
+  .swim .sw-front { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .swim .sw-front i { font-style: normal; color: transparent; }
+  .swim .sw-front b { font-weight: inherit; }
+  .swim .sw-lane { position: absolute; z-index: 1; left: 0; right: 0; top: 50%; height: 0; pointer-events: none; }
+  .swim .sw-fish { position: absolute; top: 0; left: 100%; width: clamp(200px, 44vw, 520px); height: auto; translate: 0 -50%; animation: sw-swim 12s linear infinite; }
+  .swim .sw-fish img { display: block; width: 100%; height: auto; transform-origin: 18% 50%; animation: sw-wag .7s ease-in-out infinite alternate; }
+  @keyframes sw-swim { from { left: 100%; } to { left: -60%; } }
+  @keyframes sw-wag { from { transform: translateY(-3%) rotate(-1.2deg) skewY(.6deg); } to { transform: translateY(3%) rotate(1.2deg) skewY(-.6deg); } }
+  .sw-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { .swim .sw-fish { animation: none; left: 30%; } .swim .sw-fish img { animation: none; } }
+
+  /* thesis: the confocal brain dissolves into points and regroups as classified cells, driven by scroll */
+  .dz { position: relative; height: 320vh; margin: 64px 0 24px; }
+  .dz-stick { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+  .dz-cv { width: 100%; height: 86vh; height: 86svh; display: block; }
+  .dz-side { min-width: 0; }
+  .dz-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+  .dz-steps li { font-size: 16px; line-height: 1.5; max-width: 34ch; opacity: .28; transition: opacity .4s; border-left: 2px solid transparent; padding-left: 14px; }
+  .dz-steps li.on { opacity: 1; border-left-color: var(--signal); }
+  .dz-steps li span { display: block; font: 12px var(--mono); color: var(--signal); margin-bottom: 4px; }
+  .dz-steps li b { font-weight: 600; }
+  .dz-count { font: 800 clamp(2.4rem, 6vw, 4.6rem)/1 var(--display); letter-spacing: -.03em; margin: 40px 0 0; font-variant-numeric: tabular-nums; }
+  .dz-count small { display: block; font: 12px var(--mono); letter-spacing: 0; color: var(--ink-dim); margin-top: 8px; }
+  .dz-key { display: flex; flex-wrap: wrap; gap: 6px 16px; font: 12px var(--mono); color: var(--ink-dim); margin-top: 18px; }
+  .dz-key i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+  @media (max-width: 760px) {
+    .dz-stick { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 8px; align-content: stretch; padding-block: 12px; }
+    .dz-cv { height: 100%; min-height: 0; }
+    .dz-steps li { display: none; font-size: 15px; }
+    .dz-steps li.on { display: block; }
+    .dz-count { margin-top: 10px; font-size: 2.2rem; }
+  }
+
+  /* hobbies as a gallery wall: each photo framed with a mat and a museum label */
+  .panel.wall h2 { color: var(--wall-ink); }
+  .panel.wall { color: var(--wall-ink); }
+  .panel.wall .hob-sec { border-top-color: rgba(42, 37, 30, .35); border-top-width: 1px; }
+  .gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 30px 24px; align-items: start; }
+  .gal.two { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .frm { margin: 0; display: grid; gap: 12px; }
+  .frm-art {
+    display: block; width: 100%; aspect-ratio: 4 / 5; padding: 13%; cursor: zoom-in;
+    background: #fdfcf8; border: 7px solid var(--oak); border-radius: 0;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.05), 0 1px 0 rgba(0,0,0,.06), 0 14px 22px -14px rgba(60, 40, 15, .55);
+    transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;
+  }
+  .frm-art img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .frm-art:hover, .frm-art:focus-visible { transform: translateY(-4px); box-shadow: inset 0 0 0 1px rgba(0,0,0,.05), 0 1px 0 rgba(0,0,0,.06), 0 24px 30px -16px rgba(60, 40, 15, .6); }
+  .wl { font: 12.5px/1.45 var(--body); max-width: 26ch; }
+  .wl b { display: block; font-weight: 600; font-style: italic; }
+  .wl span, .wl small { display: block; font: 11px/1.5 var(--mono); opacity: .75; }
+  @media (max-width: 760px) { .gal, .gal.two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; } .frm-art { border-width: 5px; } }
+
+  .gal-view { position: fixed; inset: 0; z-index: 60; background: color-mix(in srgb, var(--wall) 96%, transparent); color: var(--wall-ink); display: grid; place-items: center; padding: calc(20px + env(safe-area-inset-top, 0px)) 16px calc(20px + env(safe-area-inset-bottom, 0px)); overflow-y: auto; animation: gv-in .3s ease-out; }
+  @keyframes gv-in { from { opacity: 0; } }
+  .gal-view figure { margin: 0; display: grid; grid-template-columns: minmax(0, auto) minmax(12rem, 16rem); gap: 40px; align-items: end; max-width: 1100px; }
+  .gal-view .frm-art { aspect-ratio: auto; cursor: zoom-out; padding: clamp(18px, 4vh, 44px); width: auto; max-width: 100%; justify-self: end; }
+  .gal-view .frm-art img { width: auto; height: auto; max-width: 100%; max-height: 68vh; }
+  .gal-view .wl { font-size: 14px; max-width: 30ch; }
+  .gal-view .wl .yr { display: block; font: 300 clamp(2.6rem, 6vw, 4.4rem)/1 var(--display); font-style: normal; opacity: 1; letter-spacing: -.02em; margin-bottom: 18px; }
+  .gal-view .gv-close { position: fixed; top: calc(16px + env(safe-area-inset-top, 0px)); right: 16px; font: 13px var(--mono); color: inherit; background: none; border: 1.5px solid currentColor; padding: 8px 14px; cursor: pointer; }
+  @media (max-width: 760px) { .gal-view figure { grid-template-columns: 1fr; gap: 18px; } .gal-view .frm-art { justify-self: center; } .gal-view .frm-art img { max-height: 58vh; } }
+  @media (prefers-reduced-motion: reduce) { .frm-art { transition: none; } .gal-view { animation: none; } }
+
   /* hobbies */
   .hob-sec { border-top: 1.5px solid currentColor; padding: 34px 0 46px; display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 22px 40px; }
   .hob-sec h3 { font: 800 clamp(1.9rem, 4vw, 3rem)/1 var(--display); letter-spacing: -.03em; text-transform: uppercase; margin: 0 0 12px; }
   .hob-sec .meta { font: 12px/1.4 var(--mono); margin: 0 0 12px; }
   .hob-sec p { font-size: 15px; line-height: 1.6; max-width: 42ch; margin: 0; }
-  .hob-sec .mosaic { min-width: 0; }
+  .hob-sec .mosaic, .hob-sec .gal { min-width: 0; }
   .mosaic { columns: 3 170px; column-gap: 8px; }
   .mosaic img { width: 100%; height: auto; display: block; margin: 0 0 8px; break-inside: avoid; }
   .mosaic.one { columns: 1; max-width: 640px; }
@@ -603,6 +672,52 @@
     const d = DIMS[k] || [4, 3];
     return `<img src="${src(k)}" width="${d[0]}" height="${d[1]}" alt="${ALT[k] || ''}" loading="lazy" decoding="async"${cls ? ` class="${cls}"` : ''}>`;
   };
+
+  /* museum labels for the Hobbies wall: [title, place, medium] per language, d = date (only where known) */
+  const WL = {
+    'travel-morocco': { en: ['Courtyard with fountain', 'Morocco', 'Photograph · solo travel'], pt: ['Pátio com fonte', 'Marrocos', 'Fotografia · viagem a solo'] },
+    'istanbul': { en: ['Under the dome', 'Hagia Sophia, Istanbul', 'Photograph · solo travel'], pt: ['Debaixo da cúpula', 'Santa Sofia, Istambul', 'Fotografia · viagem a solo'] },
+    'travel-lagoon': { en: ['Lagoon with flamingos', '', 'Photograph · solo travel'], pt: ['Lagoa com flamingos', '', 'Fotografia · viagem a solo'] },
+    'cappadocia': { en: ['Rooftops at dawn', 'Cappadocia, Türkiye', 'Photograph · solo travel'], pt: ['Telhados ao amanhecer', 'Capadócia, Turquia', 'Fotografia · viagem a solo'] },
+    'salt-flat': { en: ['Perspective study', 'Salar de Uyuni, Bolivia', 'Photograph · forced perspective'], pt: ['Estudo de perspetiva', 'Salar de Uyuni, Bolívia', 'Fotografia · perspetiva forçada'] },
+    'travel-machu-group': { en: ['Group portrait', 'Machu Picchu, Peru', 'Photograph · travel'], pt: ['Retrato de grupo', 'Machu Picchu, Peru', 'Fotografia · viagem'] },
+    'desert': { en: ['Stone tree', 'Bolivian altiplano', 'Photograph · solo travel'], pt: ['Árvore de pedra', 'Altiplano boliviano', 'Fotografia · viagem a solo'] },
+    'travel-valley': { en: ['Canyon in the mist', '', 'Photograph · solo travel'], pt: ['Desfiladeiro no nevoeiro', '', 'Fotografia · viagem a solo'] },
+    'tulips': { en: ['Tulip season', 'The Netherlands', 'Photograph · bicycle'], pt: ['Época das túlipas', 'Países Baixos', 'Fotografia · bicicleta'] },
+    'travel-smile': { en: ['Smile', '', 'Photograph · solo travel'], pt: ['Sorriso', '', 'Fotografia · viagem a solo'] },
+    'ski': { en: ['First run', 'In the mountains', 'Photograph · snow'], pt: ['Primeira descida', 'Na montanha', 'Fotografia · neve'] },
+    'stage-kick': { en: ['Grand battement', 'On stage', 'Dance · jazz, sequins, red gloves'], pt: ['Grand battement', 'Em palco', 'Dança · jazz, lantejoulas, luvas vermelhas'], d: '2009 – 2019' },
+    'barre': { en: ['At the barre', 'Ballet studio', 'Dance · classical ballet'], pt: ['Na barra', 'Estúdio de ballet', 'Dança · ballet clássico'], d: '2009 – 2019' },
+    'stage-arch': { en: ['In unison', 'On stage', 'Dance · contemporary, company'], pt: ['Em uníssono', 'Em palco', 'Dança · contemporâneo, companhia'], d: '2009 – 2019' },
+    'studio': { en: ['Live on television', 'TV studio', 'Dance · company'], pt: ['Em direto na televisão', 'Estúdio de televisão', 'Dança · companhia'], d: '2009 – 2019' },
+    'portrait': { en: ['Before the curtain', 'Backstage', 'Portrait · stage make-up'], pt: ['Antes do pano subir', 'Bastidores', 'Retrato · maquilhagem de palco'], d: '2009 – 2019' },
+    'stage-red': { en: ['Company in red', 'On stage', 'Dance · company'], pt: ['Companhia a vermelho', 'Em palco', 'Dança · companhia'], d: '2009 – 2019' },
+    'festival': { en: ['Festival Norte', 'Competition stage', 'Dance · trio'], pt: ['Festival Norte', 'Palco de competição', 'Dança · trio'], d: '2009 – 2019' },
+    'rowing-podium': { en: ['National champion', 'Indoor rowing (ergometer)', 'Sport · Ginásio Clube Figueirense'], pt: ['Campeã nacional', 'Remo indoor (ergómetro)', 'Desporto · Ginásio Clube Figueirense'], d: '2017' },
+    'rowing-team': { en: ['The crew', 'On the pier', 'Sport · rowing team'], pt: ['A tripulação', 'No pontão', 'Desporto · equipa de remo'], d: '2017 – 2019' },
+    'rowing-medals': { en: ['Medal ceremony', 'Indoor rowing', 'Sport · club flags'], pt: ['Entrega de medalhas', 'Remo indoor', 'Desporto · bandeiras dos clubes'], d: '2017' },
+    'rowing-scull': { en: ['Single scull', 'On the reservoir', 'Sport · rowing'], pt: ['Skiff', 'Na albufeira', 'Desporto · remo'], d: '2017 – 2019' },
+  };
+  const wlabel = (k, big) => {
+    const w = WL[k] || { en: ['', '', ''], pt: ['', '', ''] }, [ti, pl, me] = PT ? w.pt : w.en;
+    return `<figcaption class="wl">${big && w.d ? `<span class="yr">${w.d}</span>` : ''}<b>${ti}</b>${pl ? `<span>${pl}</span>` : ''}${!big && w.d ? `<span>${w.d}</span>` : ''}<small>${me}</small></figcaption>`;
+  };
+  const gal = (keys, cls) => `<div class="gal${cls ? ' ' + cls : ''}">${keys.map(k => `<figure class="frm"><button type="button" class="frm-art" data-k="${k}" aria-label="${t('Enlarge', 'Ampliar')}: ${((PT ? WL[k]?.pt : WL[k]?.en) || [''])[0]}">${pic(k)}</button>${wlabel(k)}</figure>`).join('')}</div>`;
+  /* thesis: scroll story where the confocal brain dissolves into points and regroups as classified cells */
+  const DISSOLVE = () => `<section class="dz" id="dz" aria-label="${t('From one brain image to classified neurons', 'De uma imagem do cérebro a neurónios classificados')}">
+        <div class="dz-stick">
+          <canvas class="dz-cv" aria-hidden="true"></canvas>
+          <div class="dz-side">
+            <ol class="dz-steps">
+              <li data-s="0" class="on"><span>01 · ${t('Acquire', 'Adquirir')}</span>${t('One whole larval zebrafish brain, imaged on a confocal microscope.', 'Um cérebro inteiro de larva de peixe-zebra, captado num microscópio confocal.')}</li>
+              <li data-s="1"><span>02 · ${t('Segment', 'Segmentar')}</span>${t('A deep-learning model (U-Net) breaks the image into points: every candidate cell on its own.', 'Um modelo de deep learning (U-Net) desfaz a imagem em pontos: cada célula candidata isolada.')}</li>
+              <li data-s="2"><span>03 · ${t('Classify', 'Classificar')}</span>${t('The points regroup as cells, and each neuron gets a type.', 'Os pontos voltam a juntar-se em células, e cada neurónio recebe um tipo.')}</li>
+            </ol>
+            <p class="dz-count"><span id="dz-num">0</span><small>${t('neurons per brain · drawn here at 1 in 50', 'neurónios por cérebro · aqui desenhados 1 em cada 50')}</small></p>
+            <p class="dz-key"><span><i style="background: var(--green)"></i>${t('labelled line (GABAergic)', 'linha marcada (GABAérgica)')}</span><span><i style="background: #687ca8"></i>${t('other neurons', 'outros neurónios')}</span></p>
+          </div>
+        </div>
+      </section>`;
   const ORGER = '<a href="https://fchampalimaud.org/research/groups/orger" target="_blank" rel="noopener">Orger Lab</a>';
   /* skills as a lab report: levels from the CV (advanced / intermediate / basic); daily = used every day at work */
   const LEVELS = {
@@ -703,6 +818,7 @@
           <figcaption class="cap">Imagem confocal do cérebro inteiro de uma larva de peixe-zebra, com populações neuronais segmentadas, animada.</figcaption>
         </figure>
       </div>
+      ${DISSOLVE()}
       <div style="margin-top: 52px">
         <p class="prose">O pipeline corre de ponta a ponta: aquisição confocal, segmentação por deep learning (U-Net e variantes de CNN) e classificação celular. Produziu a primeira validação quantitativa, à escala da célula, de uma linha transgénica GABAérgica muito usada, fechando uma lacuna de medição na área, e foi publicado como <a href="https://github.com/inespemarques/transgenicline_validation" target="_blank" rel="noopener">toolkit open-source e reutilizável</a>.</p>
         <p class="prose">A partir daí, a framework estende-se à imagiologia funcional in vivo: registos de cálcio com dois fotões que ligam tipos celulares geneticamente definidos à dinâmica dos circuitos em tempo real, durante o comportamento. Há um artigo em preparação.</p>
@@ -723,7 +839,7 @@
             <h3 id="h-travel">Viagens</h3>
             <p>Viajar sozinha ensinou-me a adaptar-me: cidades novas, línguas novas e planos que raramente sobrevivem ao primeiro dia. De Istambul e da Capadócia ao salar da Bolívia e a Machu Picchu, com uma viagem de ski sempre que há neve.</p>
           </div>
-          <div class="mosaic">${['travel-morocco', 'istanbul', 'travel-lagoon', 'cappadocia', 'salt-flat', 'travel-machu-group', 'desert', 'travel-valley', 'tulips', 'travel-smile', 'ski'].map(k => pic(k)).join('')}</div>
+          ${gal(['travel-morocco', 'istanbul', 'travel-lagoon', 'cappadocia', 'salt-flat', 'travel-machu-group', 'desert', 'travel-valley', 'tulips', 'travel-smile', 'ski'])}
         </section>
         <section class="hob-sec" aria-labelledby="h-ballet">
           <div>
@@ -731,14 +847,14 @@
             <p class="meta">2009 – 2019</p>
             <p>Bailarina de competição premiada, com várias classificações no World Dance Cup. Atuei no Royal Albert Hall a convite da Royal Academy of Dance (Reino Unido).</p>
           </div>
-          <div class="mosaic">${['stage-kick', 'barre', 'stage-arch', 'studio', 'portrait', 'stage-red', 'festival'].map(k => pic(k)).join('')}</div>
+          ${gal(['stage-kick', 'barre', 'stage-arch', 'studio', 'portrait', 'stage-red', 'festival'])}
         </section>
         <section class="hob-sec" aria-labelledby="h-rowing">
           <div>
             <h3 id="h-rowing">Remo</h3>
             <p>Federada pelo Ginásio Clube Figueirense durante 2 anos. Competi na secção de remo do clube (Ginásio Litocar) em 2017. Em janeiro desse ano sagrei-me Campeã Nacional de Remo Indoor (Ergómetro) no escalão de Juvenis, em Gondomar. Em fevereiro de 2017 conquistei ainda a medalha de prata em juvenis e o 2.º lugar geral na classificação combinada no Troféu 1.ªs Remadas, na Barrinha de Mira.</p>
           </div>
-          <div class="mosaic two">${['rowing-podium', 'rowing-team', 'rowing-medals', 'rowing-scull'].map(k => pic(k)).join('')}</div>
+          ${gal(['rowing-podium', 'rowing-team', 'rowing-medals', 'rowing-scull'], 'two')}
         </section>
       </div>`;
   const S = {
@@ -840,6 +956,7 @@
           <figcaption class="cap">Whole-brain confocal image of a larval zebrafish, segmented neural populations, animated.</figcaption>
         </figure>
       </div>
+      ${DISSOLVE()}
       <div style="margin-top: 52px">
         <p class="prose">The pipeline runs end to end: confocal acquisition, deep-learning segmentation (U-Net and CNN variants), then cell classification. It produced the first quantitative single-cell validation of a widely used GABAergic transgenic line, closing an open measurement gap in the field, released as an <a href="https://github.com/inespemarques/transgenicline_validation" target="_blank" rel="noopener">open-source, reusable toolkit</a>.</p>
         <p class="prose">From there the framework extends into live functional imaging: two-photon calcium recordings linking genetically defined cell types to real-time circuit dynamics during behaviour. An article is in preparation.</p>
@@ -851,7 +968,83 @@
       <figure class="fig">
         ${pic('orger-lab')}
         <figcaption class="cap">The ${ORGER}: Vision to Action, Champalimaud Foundation.</figcaption>
-      </figure></div>`}` },
+      </figure></div>`}`,
+      init() {
+        // 1) the larva swims through the title: it passes behind the letters in FRONT and over the others
+        const h = document.getElementById('panel-title'), word = h.textContent, FRONT = PT ? [1, 3] : [1, 4];
+        h.classList.add('swim');
+        h.innerHTML = `<span class="sw-sr">${word}</span><span class="sw-back" aria-hidden="true">${word}</span>`
+          + `<span class="sw-lane" aria-hidden="true"><span class="sw-fish"><img src="img/larva-swim.webp" alt="" width="820" height="211" decoding="async"></span></span>`
+          + `<span class="sw-front" aria-hidden="true">${[...word].map((c, i) => FRONT.includes(i) ? `<b>${c}</b>` : `<i>${c}</i>`).join('')}</span>`;
+
+        // 2) dissolve: brain image -> points -> classified cells, driven by how far the panel has scrolled through #dz
+        const sec = document.getElementById('dz'); if (!sec) return;
+        const cv = sec.querySelector('.dz-cv'), ctx = cv.getContext('2d'), panelEl = document.getElementById('panel');
+        const steps = [...sec.querySelectorAll('.dz-steps li')], num = document.getElementById('dz-num');
+        const reduceM = matchMedia('(prefers-reduced-motion: reduce)').matches, fmt = new Intl.NumberFormat(PT ? 'pt-PT' : 'en-GB');
+        const N = 2000; // 1 in 50 of ~100,000
+        const GA = [79, 227, 160], OT = [104, 124, 168];
+        let pts = null, W = 0, H = 0, img, buf, last = -1;
+        const sm = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+        const build = im => {
+          const IW = im.naturalWidth, IH = im.naturalHeight, oc = document.createElement('canvas');
+          oc.width = IW; oc.height = IH; const o = oc.getContext('2d'); o.drawImage(im, 0, 0);
+          const d = o.getImageData(0, 0, IW, IH).data, cand = [];
+          for (let y = 0; y < IH; y += 2) for (let x = 0; x < IW; x += 2) {
+            const i = (y * IW + x) * 4, r = d[i], g = d[i + 1], b = d[i + 2], L = Math.max(r, g, b);
+            if (L > 55) cand.push([x / IW, y / IH, r, g, b, L]);
+          }
+          // brighter pixels are more likely to become points
+          const pick = [];
+          let guard = 0;
+          while (pick.length < N * 9 && guard++ < N * 60) { const c = cand[(Math.random() * cand.length) | 0]; if (Math.random() * 255 < c[5]) pick.push(c); }
+          // cells: every 9 points form one ring around a centre; the centre's colour decides the class (green channel = labelled line)
+          pts = [];
+          for (let c = 0; c < Math.min(N, Math.floor(pick.length / 9)); c++) {
+            const ce = pick[c * 9], gaba = ce[3] > ce[2] * 1.25 && ce[3] > ce[4] * 1.1, col = gaba ? GA : OT;
+            for (let j = 0; j < 9; j++) {
+              const p = pick[c * 9 + j], a = j / 9 * Math.PI * 2, rr = j === 0 ? 0 : 0.0075;
+              const ang = Math.random() * Math.PI * 2, dist = 0.25 + Math.random() * 0.55;
+              pts.push({ hx: p[0], hy: p[1], r: p[2], g: p[3], b: p[4], cx: ce[0] + Math.cos(a) * rr, cy: ce[1] + Math.sin(a) * rr * (im.naturalWidth / im.naturalHeight),
+                sx: 0.5 + Math.cos(ang) * dist, sy: 0.5 + Math.sin(ang) * dist * 0.75, ph: Math.random() * 6.28, col });
+            }
+          }
+        };
+        const layout = () => { const r = cv.getBoundingClientRect(); W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height)); cv.width = W; cv.height = H; buf = ctx.createImageData(W, H); last = -1; };
+        const progress = () => { const r = sec.getBoundingClientRect(), vh = panelEl.clientHeight; return Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh))); };
+        const draw = now => {
+          if (!pts || !W) return;
+          const p = progress(), a = sm(0.12, 0.42, p), b = sm(0.55, 0.86, p);
+          const moving = !reduceM && a > 0.02 && b < 0.98;
+          if (!moving && Math.abs(p - last) < 0.0005) return;
+          last = p;
+          steps.forEach((li, i) => li.classList.toggle('on', i === (b > 0.3 ? 2 : a > 0.3 ? 1 : 0)));
+          num.textContent = fmt.format(Math.round(b * 100000 / 100) * 100);
+          // fit the 9:16 image inside the canvas
+          const ar = img.naturalWidth / img.naturalHeight, fw = Math.min(W, H * ar), fh = fw / ar, ox = (W - fw) / 2, oy = (H - fh) / 2;
+          const D = buf.data; D.fill(0);
+          const tt = now / 1000, jig = moving ? (1 - b) * a * 0.012 : 0, sz = b > 0.5 ? 2 : 1;
+          for (const q of pts) {
+            let x = q.hx + (q.sx - q.hx) * a, y = q.hy + (q.sy - q.hy) * a;
+            x += (q.cx - x) * b; y += (q.cy - y) * b;
+            if (jig) { x += Math.sin(tt * 1.3 + q.ph) * jig; y += Math.cos(tt * 1.1 + q.ph) * jig; }
+            const px = (ox + x * fw) | 0, py = (oy + y * fh) | 0;
+            const R = q.r + (q.col[0] - q.r) * b, G = q.g + (q.col[1] - q.g) * b, B = q.b + (q.col[2] - q.b) * b, k = 0.5 + 0.25 * b;
+            for (let dy = 0; dy <= sz; dy++) for (let dx = 0; dx <= sz; dx++) {
+              const X = px + dx, Y = py + dy; if (X < 0 || Y < 0 || X >= W || Y >= H) continue;
+              const i = (Y * W + X) * 4;
+              D[i] = Math.min(255, D[i] + R * k); D[i + 1] = Math.min(255, D[i + 1] + G * k); D[i + 2] = Math.min(255, D[i + 2] + B * k); D[i + 3] = 255;
+            }
+          }
+          ctx.putImageData(buf, 0, 0);
+        };
+        const onResize = () => layout();
+        const tick = now => { if (!sec.isConnected) { removeEventListener('resize', onResize); return; } draw(now); requestAnimationFrame(tick); };
+        img = new Image();
+        img.onload = () => { build(img); layout(); requestAnimationFrame(tick); };
+        img.src = 'img/brain-still.jpg';
+        addEventListener('resize', onResize);
+      } },
     education: { t: t('Education', 'Formação'), html: () => `
       <p class="lead">${t("A neuron that grew: Técnico is the cell body, the master's is the axon, Erasmus branches out to two countries, and everything else lands as synapses.", 'Um neurónio que cresceu: o Técnico é o corpo celular, o mestrado é o axónio, o Erasmus ramifica-se por dois países e tudo o resto chega como sinapses.')}</p>
       <ol class="nr" id="nr" aria-label="${t('Education, from the first degree to today', 'Formação, da licenciatura até hoje')}">
@@ -979,7 +1172,7 @@
         <div class="row"><span class="when">Looking for</span><div><p>Roles in biomedical engineering, health data and applied AI.</p></div></div>
         <div class="row"><span class="when">CV</span><div><p>${CVLINKS}</p></div></div>
       </div>` },
-    hobbies: { t: 'Hobbies', html: () => PT ? HOBBIES_PT() : `
+    hobbies: { t: 'Hobbies', bg: 'var(--wall)', wall: true, html: () => PT ? HOBBIES_PT() : `
       <p class="lead">Years of dance taught me rehearsal, precision and moving in sync with a company. Rowing taught me to pull in time with a crew. Travelling taught me to adapt.</p>
       <div class="hob">
         <section class="hob-sec" aria-labelledby="h-travel">
@@ -987,7 +1180,7 @@
             <h3 id="h-travel">Travel</h3>
             <p>Travelling solo taught me to adapt: new cities, new languages and plans that rarely survive the first day. From Istanbul and Cappadocia to the Bolivian salt flats and Machu Picchu, with a ski trip whenever there is snow.</p>
           </div>
-          <div class="mosaic">${['travel-morocco', 'istanbul', 'travel-lagoon', 'cappadocia', 'salt-flat', 'travel-machu-group', 'desert', 'travel-valley', 'tulips', 'travel-smile', 'ski'].map(k => pic(k)).join('')}</div>
+          ${gal(['travel-morocco', 'istanbul', 'travel-lagoon', 'cappadocia', 'salt-flat', 'travel-machu-group', 'desert', 'travel-valley', 'tulips', 'travel-smile', 'ski'])}
         </section>
         <section class="hob-sec" aria-labelledby="h-ballet">
           <div>
@@ -995,16 +1188,38 @@
             <p class="meta">2009 – 2019</p>
             <p>Award-winning competitive dancer, with multiple placements at the World Dance Cup. Performed at the Royal Albert Hall by invitation of the Royal Academy of Dance (UK).</p>
           </div>
-          <div class="mosaic">${['stage-kick', 'barre', 'stage-arch', 'studio', 'portrait', 'stage-red', 'festival'].map(k => pic(k)).join('')}</div>
+          ${gal(['stage-kick', 'barre', 'stage-arch', 'studio', 'portrait', 'stage-red', 'festival'])}
         </section>
         <section class="hob-sec" aria-labelledby="h-rowing">
           <div>
             <h3 id="h-rowing">Rowing</h3>
             <p>Two years as a registered rower with Ginásio Clube Figueirense, competing for the club's rowing section (Ginásio Litocar) in 2017. That January I became National Indoor Rowing (Ergometer) Champion in the junior category, in Gondomar. In February 2017 I also won the junior silver medal and 2nd place overall in the combined ranking at the Troféu 1.ªs Remadas, at Barrinha de Mira.</p>
           </div>
-          <div class="mosaic two">${['rowing-podium', 'rowing-team', 'rowing-medals', 'rowing-scull'].map(k => pic(k)).join('')}</div>
+          ${gal(['rowing-podium', 'rowing-team', 'rowing-medals', 'rowing-scull'], 'two')}
         </section>
-      </div>` },
+
+      </div>`,
+      init() {
+        // click a framed photo to see it large, with its label (the year in big type, like a museum caption)
+        const panelEl = document.getElementById('panel');
+        let view = null, from = null;
+        const close = () => { if (!view) return; view.remove(); view = null; if (from) from.focus({ preventScroll: true }); };
+        const open = btn => {
+          const k = btn.dataset.k; from = btn;
+          view = document.createElement('div');
+          view.className = 'gal-view'; view.setAttribute('role', 'dialog'); view.setAttribute('aria-modal', 'true'); view.setAttribute('aria-label', btn.getAttribute('aria-label'));
+          view.innerHTML = `<button type="button" class="gv-close">${t('Close', 'Fechar')}</button><figure><button type="button" class="frm-art" aria-label="${t('Close', 'Fechar')}">${pic(k).replace(' loading="lazy"', '')}</button>${wlabel(k, true)}</figure>`;
+          view.addEventListener('click', e => { if (e.target === view || e.target.closest('.gv-close, .frm-art')) close(); });
+          panelEl.appendChild(view);
+          view.querySelector('.gv-close').focus({ preventScroll: true });
+        };
+        panelEl.querySelectorAll('.gal .frm-art').forEach(b => b.addEventListener('click', () => open(b)));
+        const onKey = e => {
+          if (!panelEl.contains(document.querySelector('.gal'))) { removeEventListener('keydown', onKey, true); return; }
+          if (e.key === 'Escape' && view) { e.stopPropagation(); close(); }
+        };
+        addEventListener('keydown', onKey, true);
+      } },
     contact: { t: t('Contact', 'Contacto'), bg: 'var(--bg)', dark: true, html: () => `
       <div class="cwrap"><div class="elements" id="el-tiles" aria-live="polite"></div>
       <div class="el-picker" role="group" aria-label="${t('Spell my name with the periodic table', 'Escrever o meu nome com a tabela periódica')}">
@@ -1121,6 +1336,7 @@
     panel.style.setProperty('--pc', s.bg || `var(--${p ? p.c : 'sand'})`);
     panel.style.setProperty('--ac', `var(--${p ? p.c : 'sand'})`);
     panel.classList.toggle('tint', !!s.bg);
+    panel.classList.toggle('wall', !!s.wall);
     if (s.dark || (p && p.dark)) panel.dataset.dark = ''; else delete panel.dataset.dark;
     body.innerHTML = `<h2 id="panel-title">${s.t}</h2>${typeof s.html === 'function' ? s.html() : s.html}`;
     panel.scrollTop = 0;
